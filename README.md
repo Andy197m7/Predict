@@ -1,12 +1,12 @@
 # Predict - Stock & Sports Market Predictions
 
-A full-stack web application that generates probabilistic predictions for stocks and sports betting markets. Predictions are informational only.
+A full‑stack web application that generates probabilistic predictions for stocks and sports betting markets. Predictions are informational only.
 
 ## Project Overview
 
-This application provides AI-powered predictions with confidence scores for:
+This application provides AI‑powered predictions with confidence scores for:
 - **Stock Market**: Logistic regression models analyzing price movements and technical indicators
-- **Sports Betting**: Odds-based predictions adjusted with team ratings
+- **Sports Betting**: Odds‑based predictions adjusted with team ratings
 
 ## Project Managers
 
@@ -16,24 +16,27 @@ This application provides AI-powered predictions with confidence scores for:
 ## Tech Stack
 
 ### Frontend
+
 - **React** with **Vite**
 - **Clerk** for authentication
 - **Recharts** for data visualization
 - **Axios** for API calls
 
 ### Backend
+
 - **FastAPI** (Python)
 - **PostgreSQL** (via SQLAlchemy) for users, picks, and accuracy metrics
 - **MongoDB** for raw API data and prediction logs
 - **JWT** validation with Clerk tokens
 
 ### External APIs
+
 - **Alpha Vantage** for stock data
 - **The Odds API** for sports odds
 
 ## Project Structure
 
-```
+```text
 predict/
 ├── frontend/          # React frontend
 │   ├── src/
@@ -104,7 +107,7 @@ predict/
    ```
 
 3. **Activate virtual environment**:
-   - Windows: `venv\Scripts\activate`
+   - Windows: `.\venv\Scripts\activate`
    - Linux/Mac: `source venv/bin/activate`
 
 4. **Install dependencies**:
@@ -192,19 +195,24 @@ VITE_API_URL=http://localhost:8000
 ## API Endpoints
 
 ### Authentication
+
 - `GET /auth/verify` - Verify authentication token
 
 ### Stock Predictions
+
 - `GET /stocks/predictions?symbol=AAPL` - Get stock prediction for a symbol
 
 ### Sports Predictions
+
 - `GET /sports/predictions?sport=basketball_nba` - Get sports predictions
 
 ### User Picks
+
 - `POST /user/picks` - Save a user pick
 - `GET /user/picks` - Get all user picks
 
 ### Analytics
+
 - `GET /analytics/accuracy` - Get accuracy metrics
 
 ## API Documentation
@@ -261,34 +269,38 @@ Tests include:
 
 1. Sign up at [clerk.com](https://clerk.com)
 2. Create a new application
-3. Get your Publishable Key and Secret Key
-4. Add them to environment variables
+3. Get your **Publishable Key** and **Secret Key**
+4. Add them to your deployment platform’s environment variables (not directly in code).
 
 ### API Keys
 
-1. **Alpha Vantage**: Sign up at [alphavantage.co](https://www.alphavantage.co/support/#api-key) (free tier: 5 API calls/minute)
-2. **The Odds API**: Sign up at [the-odds-api.com](https://the-odds-api.com/) (free tier: 500 requests/month)
+1. **Alpha Vantage**: Sign up at [alphavantage.co](https://www.alphavantage.co/support/#api-key) (free tier: 5 API calls per minute).
+2. **The Odds API**: Sign up at [the-odds-api.com](https://the-odds-api.com/) (free tier: 500 requests per month).
 
 ## Features
 
 ### Stock Predictions
+
 - Enter any stock symbol (e.g., AAPL, MSFT, GOOGL)
 - View probability, confidence, and direction prediction
 - See current price and price target
 - Save predictions as picks
 
 ### Sports Predictions
+
 - Browse predictions by sport (NBA, NFL, NHL, MLB, etc.)
 - View team predictions with odds
 - See implied probabilities
 - Save favorite predictions
 
 ### Dashboard
+
 - View accuracy metrics
 - See historical accuracy charts
 - Review recent saved picks
 
 ### Profile
+
 - View user information
 - See all saved picks
 - Track prediction history
@@ -297,8 +309,9 @@ Tests include:
 
 - All protected routes require valid Clerk JWT tokens
 - Passwords are never stored (handled by Clerk)
-- All secrets stored in environment variables
+- All secrets stored in environment variables, not in source control
 - CORS configured for frontend origins only
+- Clerk secret keys are kept server‑side only
 
 ## Coding Standards
 
